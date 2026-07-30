@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zamp — Impacto Ambiental · Junho/2026</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzY0IiBoZWlnaHQ9IjM4MCIgdmlld0JveD0iMCAwIDM2NCAzODAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik04MS4wODAxIDY5Ljk0MDFDNTEuMjMyOCAxMDAuMTQgMzIuOCAxNDEuNjQ0IDMyLjggMTg3LjQ2N0MzMi44IDIzMy4yOSA1MS4yMzI4IDI3NC43OTQgODEuMDgwMSAzMDQuOTk0QzMzLjY5MjUgMjg3LjAwMiAwIDI0MS4xNjggMCAxODcuNDY3QzAgMTMzLjc2NiAzMy42OTI1IDg3LjkzMjEgODEuMDgwMSA2OS45NDAxWiIgZmlsbD0iIzIyMjIyMiIvPgo8cGF0aCBkPSJNMzYxLjQ4NSAxNDguMDEyQzM1MC45ODUgMTA2Ljg3MiAzMjQuODk1IDY5LjY5NzcgMjg1LjYxNyA0Ni4wOTc2QzI0Ni4zNDkgMjIuNDk3NCAyMDEuMjY0IDE2LjkyMjQgMTYwLjAyNSAyNi45NDg2QzE5OS44NDMgLTQuNDE5MTEgMjU2LjQ4NiAtOS42OTY2MyAzMDIuNTE4IDE3Ljk2OTFDMzQ4LjU1IDQ1LjYyMzggMzcwLjQ4NyA5OC4xMDE2IDM2MS40ODUgMTQ4LjAwMVYxNDguMDEyWiIgZmlsbD0iIzIyMjIyMiIvPgo8cGF0aCBkPSJNMzYxLjQ4NSAyMzEuMTMxQzM1MC45ODUgMjcyLjI3MiAzMjQuODk1IDMwOS40NDYgMjg1LjYxNyAzMzMuMDQ2QzI0Ni4zNDkgMzU2LjY0NiAyMDEuMjY0IDM2Mi4yMjEgMTYwLjAyNSAzNTIuMTk1QzE5OS44NDMgMzgzLjU2MyAyNTYuNDg2IDM4OC44NCAzMDIuNTE4IDM2MS4xNzVDMzQ4LjU1IDMzMy41MiAzNzAuNDg3IDI4MS4wNDIgMzYxLjQ4NSAyMzEuMTQyVjIzMS4xMzFaIiBmaWxsPSIjMjIyMjIyIi8+Cjwvc3ZnPgo=">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root {
+  --bg:           #F5F5F5;
+  --surface:      #FFFFFF;
+  --surface-warm: #F9EDE4;
+  --surface-2:    #F0EDEA;
+  --border:       rgba(0,0,0,0.06);
+  --border-strong:rgba(0,0,0,0.12);
+  --text-primary: #222222;
+  --text-secondary:#666666;
+  --text-muted:   #999999;
+  --orange:       #FFBA86;
+  --orange-dark:  #b35a00;
+  --blue:         #5577dd;
+  --blue-light:   #e8edff;
+  --amber:        #b35a00;
+  --amber-light:  #fdf0e6;
+  --radius:       16px;
+  --mono: 'Inter', sans-serif;
+  --sans: 'Inter', sans-serif;
+  --serif: 'Libre Caslon Text', serif;
+}
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); font-family:var(--sans); color:var(--text-primary); }
+.content { max-width:1180px; margin:0 auto; padding:32px 40px 60px; }
+.sec { margin-bottom: 36px; }
+.sec-title { font-family: var(--sans); font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 14px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.mc { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; transition: transform .15s ease, box-shadow .15s ease; }
+.mc:hover { transform: scale(1.02); box-shadow: 0 4px 12px rgba(0,0,0,0.10); }
+.mc-label { font-size: 11px; font-weight: 500; color: var(--text-muted); margin-bottom: 8px; line-height: 1.4; text-transform: uppercase; letter-spacing: .04em; }
+.mc-value { font-family: var(--serif); font-size: 28px; font-weight: 400; color: var(--text-primary); line-height: 1; }
+.mc-sub { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+.divider { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+thead th { font-size: 10px !important; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; text-align: left; padding: 12px 16px; background: #F9EDE4; border-bottom: 1px solid var(--border); }
+tbody td { padding: 12px 16px; border-bottom: 1px solid var(--border); color: var(--text-primary); vertical-align: middle; }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr.total-row td { font-weight: 600; background: var(--surface-2); }
+tbody tr:not(.total-row):hover td { background: #F9EDE4; transition: background .15s ease; }
+.num { text-align: right; font-size: 12px; }
+.chart-card { background: #FFFFFF; border: 1px solid rgba(0,0,0,0.06); border-radius: var(--radius); padding: 24px; transition: transform .15s ease, box-shadow .15s ease; }
+.chart-card:hover { transform: scale(1.01); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+.chart-header { margin-bottom: 16px; }
+.chart-title { font-family: 'Libre Caslon Text', serif; font-size: 17px; font-weight: 400; color: var(--text-primary); margin-bottom: 4px; }
+.chart-insight { font-size: 12px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 0; }
+.chart-inner { background: #F9EDE4; border-radius: 10px; padding: 20px; position: relative; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 14px; font-size: 12px; color: var(--text-secondary); }
+.chart-legend span { display: flex; align-items: center; gap: 6px; }
+.leg-dot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; margin-right: 5px; vertical-align: middle; }
+.ressalva { background:#fdf0e6; border:1px solid rgba(179,90,0,0.2); border-radius:10px; padding:12px 16px; font-size:12px; color:var(--text-secondary); line-height:1.6; margin-bottom:24px; }
+.ressalva strong { color:var(--amber); }
+
+/* HEADER — padrão Urbia */
+.header { background:#222222; color:#fff; padding:24px 40px; display:flex; align-items:center; justify-content:space-between; }
+.header-left { display:flex; align-items:center; gap:16px; }
+.logo-mark { width:36px; height:36px; display:flex; align-items:center; justify-content:center; }
+.logo-mark svg { width:36px; height:36px; }
+.header-title { font-family:var(--serif); font-size:17px; font-weight:400; letter-spacing:-0.01em; }
+.header-sub { font-size:11px; color:rgba(255,255,255,0.5); margin-top:2px; font-weight:300; }
+.header-badge { font-size:11px; color:rgba(255,255,255,0.6); border:1px solid rgba(255,255,255,0.2); padding:5px 14px; border-radius:20px; font-weight:400; letter-spacing:0.02em; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <div class="logo-mark">
+      <svg viewBox="0 0 364 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M81.08 69.94C51.23 100.14 32.8 141.64 32.8 187.47C32.8 233.29 51.23 274.79 81.08 304.99C33.69 287 0 241.17 0 187.47C0 133.77 33.69 87.93 81.08 69.94Z" fill="white" fill-opacity="0.9"/>
+        <path d="M361.49 148.01C350.99 106.87 324.9 69.7 285.62 46.1C246.35 22.5 201.26 16.92 160.03 26.95C199.84 -4.42 256.49 -9.7 302.52 17.97C348.55 45.62 370.49 98.1 361.49 148.01Z" fill="white" fill-opacity="0.9"/>
+        <path d="M361.49 231.13C350.99 272.27 324.9 309.45 285.62 333.05C246.35 356.65 201.26 362.22 160.03 352.2C199.84 383.56 256.49 388.84 302.52 361.18C348.55 333.52 370.49 281.04 361.49 231.14Z" fill="white" fill-opacity="0.9"/>
+      </svg>
+    </div>
+    <div>
+      <div class="header-title">Zamp — Impacto Ambiental</div>
+      <div class="header-sub">Relatório Mensal de Impacto Ambiental · Musa</div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:16px">
+    <div class="header-badge">Junho/2026 · 807 lojas</div>
+    <div style="width:1px;height:28px;background:rgba(255,255,255,0.2)"></div>
+    <img src="data:image/png;base64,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" height="32" style="display:block">
+  </div>
+</div>
+
+<div class="content">
+
+  <div style="margin-bottom:28px">
+    <h1 style="font-family:'Libre Caslon Text',serif;font-size:24px;font-weight:400;color:#222;margin-bottom:4px">Impacto Ambiental</h1>
+    <p style="font-size:13px;color:#666">Cálculos baseados em metodologias Preserva, Sabesp, EPA, Planton e Eu Reciclo · Junho/2026</p>
+  </div>
+
+  <div class="sec">
+    <div class="sec-title">resumo do impacto — junho/2026</div>
+    <div class="grid-4">
+      <div class="mc" style="border-top:3px solid #b35a00">
+        <div class="mc-label">Peso coletado</div>
+        <div class="mc-value">1.043,92</div>
+        <div class="mc-sub">ton no mês</div>
+      </div>
+      <div class="mc" style="border-top:3px solid #FFBA86">
+        <div class="mc-label">Peso valorizado</div>
+        <div class="mc-value">118,28</div>
+        <div class="mc-sub">ton · 11,3% do total coletado</div>
+      </div>
+      <div class="mc" style="border-top:3px solid #8AA5FF">
+        <div class="mc-label">Óleo coletado</div>
+        <div class="mc-value">110.620</div>
+        <div class="mc-sub">litros no mês</div>
+      </div>
+      <div class="mc" style="border-top:3px solid #bacaff">
+        <div class="mc-label">Biodiesel produzido</div>
+        <div class="mc-value">105.089</div>
+        <div class="mc-sub">litros · 95% do óleo coletado</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="sec">
+    <div class="chart-card">
+      <div class="chart-header">
+        <div class="chart-title">CO₂ evitado por tipo de resíduo</div>
+        <div class="chart-insight">Óleo Alimentar concentra 89% de todo o CO₂ evitado do mês — é o único resíduo com volume relevante de valorização na operação Zamp hoje.</div>
+      </div>
+      <div class="chart-inner">
+        <div style="position:relative;width:100%;height:260px">
+          <canvas id="cCo2Bar" role="img" aria-label="CO2 evitado por resíduo">CO2 por resíduo.</canvas>
+        </div>
+      </div>
+      <div class="chart-legend">
+        <span><span class="leg-dot" style="background:#FFBA86"></span>Óleo Alimentar</span>
+        <span><span class="leg-dot" style="background:#8AA5FF"></span>Reciclável</span>
+        <span><span class="leg-dot" style="background:#bacaff"></span>Papelão</span>
+      </div>
+      <div style="overflow:hidden;border-radius:10px;border:1px solid rgba(0,0,0,0.06);margin-top:16px">
+        <table>
+          <thead>
+            <tr><th>Resíduo</th><th class="num">Volume</th><th class="num">Fator</th><th class="num">tCO₂e</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="leg-dot" style="background:#FFBA86"></span> Óleo Alimentar</td>
+              <td class="num">110.620 L</td>
+              <td class="num">2,5 kg/L</td>
+              <td class="num" style="font-weight:500">276,55</td>
+            </tr>
+            <tr>
+              <td><span class="leg-dot" style="background:#8AA5FF"></span> Reciclável</td>
+              <td class="num">16,25 t</td>
+              <td class="num">2,059 t/t</td>
+              <td class="num" style="font-weight:500">33,46</td>
+            </tr>
+            <tr>
+              <td><span class="leg-dot" style="background:#bacaff"></span> Papelão</td>
+              <td class="num">0,26 t</td>
+              <td class="num">1,348 t/t</td>
+              <td class="num" style="font-weight:500">0,35</td>
+            </tr>
+            <tr class="total-row">
+              <td>Total</td>
+              <td class="num">—</td>
+              <td class="num">—</td>
+              <td class="num">310,36</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="sec">
+    <div class="sec-title">impacto evitado e escala</div>
+    <div class="grid-3">
+
+      <!-- COLUNA 1: CO2 -->
+      <div class="chart-card" style="border-top:3px solid #b35a00">
+        <div style="width:36px;height:36px;background:#fdf0e6;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:10px">
+          <svg viewBox="0 0 512 512" width="22" height="22" xmlns="http://www.w3.org/2000/svg"><g transform="translate(0,512) scale(0.1,-0.1)" fill="#b35a00" stroke="none"><path d="M2290 4346 c-295 -53 -539 -178 -746 -383 -191 -188 -326 -435 -379 -688 -14 -70 -34 -239 -35 -302 0 -22 -4 -23 -76 -23 -152 0 -373 -64 -509 -147 -289 -176 -478 -453 -530 -777 -47 -289 27 -585 206 -827 59 -80 184 -201 259 -250 132 -87 304 -155 450 -179 43 -6 576 -10 1545 -10 1641 0 1570 -3 1775 66 412 138 736 490 833 909 75 323 29 646 -134 930 -67 117 -102 162 -207 268 -209 213 -473 336 -782 368 l-115 11 -33 102 c-67 210 -189 403 -354 562 -192 184 -402 297 -663 355 -116 27 -394 35 -505 15z m-40 -1675 c72 -23 150 -71 205 -128 43 -44 70 -92 58 -103 -13 -11 -183 -130 -186 -130 -2 0 -17 19 -34 43 -47 64 -119 99 -215 105 -72 4 -83 2 -141 -26 -69 -34 -125 -97 -154 -173 -26 -68 -23 -218 5 -290 29 -72 86 -137 148 -169 41 -21 63 -25 129 -25 115 1 198 44 240 125 l15 29 102 -61 c57 -33 106 -63 110 -67 4 -4 -8 -30 -27 -59 -86 -127 -258 -206 -450 -206 -121 0 -196 23 -297 91 -86 57 -149 128 -198 225 -71 143 -87 294 -44 439 56 190 226 351 417 395 83 19 232 12 317 -15z m1094 0 c173 -61 304 -197 363 -375 36 -109 37 -258 4 -356 -33 -96 -77 -168 -145 -236 -314 -315 -825 -175 -952 261 -42 145 -10 340 76 472 79 119 218 218 353 249 83 19 224 12 301 -15z m693 -918 c41 -19 73 -66 73 -106 0 -55 -27 -91 -113 -148 l-82 -54 103 -3 102 -3 0 -54 0 -55 -190 0 -190 0 1 28 c2 75 42 127 142 185 85 50 102 69 88 95 -21 39 -68 39 -124 -1 l-29 -19 -34 33 c-41 39 -42 53 -9 75 69 45 197 58 262 27z"/><path d="M3063 2444 c-203 -72 -264 -399 -109 -580 68 -79 189 -112 298 -80 227 66 290 439 102 605 -77 68 -193 89 -291 55z"/></g></svg>
+        </div>
+        <div class="sec-title" style="margin-bottom:10px">CO₂ evitado</div>
+        <div style="font-family:var(--mono);font-size:32px;font-weight:300;color:var(--text-primary);margin-bottom:6px">310,36 <span style="font-size:14px;color:var(--text-muted)">tCO₂e</span></div>
+        <div style="font-size:12px;color:var(--text-secondary);line-height:1.6">Óleo, Reciclável e Papelão · junho/2026</div>
+        <div style="margin-top:10px;font-size:10px;color:var(--text-muted);font-family:var(--mono)">ref: Preserva, Planton, Eu Reciclo</div>
+      </div>
+
+      <!-- COLUNA 2: ÁGUA -->
+      <div class="chart-card" style="border-top:3px solid #bacaff">
+        <div style="width:36px;height:36px;background:#f0f4ff;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:10px">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAWK0lEQVR4nO3dedCudV3H8c+BA8kABeI4CZi4pBbm0mabNmpIAWnG0JhplGSUqbhrzrC1SBAhWS6lOGY5laVpOdWAmGmlM1qKsmTlUpqJqUWeCg7B6Y8LBpDtPOe+7vt7Xdf39ZrhHwee5/McvX3e/H73su2cN+4KANDLXtUDAIDNEwAA0JAAAICGBAAANCQAAKAhAQAADQkAAGhIAABAQwIAABoSAADQkAAAgIYEAAA0JAAAoCEBAAANCQAAaEgAAEBDAgAAGhIAANCQAACAhgQAADQkAACgIQEAAA0JAABoSAAAQEMCAAAaEgAA0JAAAICGBAAANCQAAKAhAQAADQkAAGhIAMC4HpTk/CSXJtmRZJe/Vvprxw1/luff8GcLjEQAwDj2TfKKJJckOSXJkUn2L120DPtn+LM8JcmHkvxahj9rYEXbqwfAAuyb5M+SPLp6yMLtneQZSb4uyTFJdtbOgXlzAgCre1n88t+kxyQ5t3oEzJ0AgNU8KMnJ1SMaenqGqwFgDwkAWM3TMhxNs1l7JzmpegTMmQCA1XxP9YDGjqoeAHMmAGA1X1M9oLF7VQ+AORMAsJoDqgc0dmD1AJgzAQAADQkAAGhIAABAQwIAABoSAADQkAAAgIYEAAA0JAAAoCEBAAANCQAAaEgAAEBDAgAAGhIAANCQAACAhgQAADQkAACgIQEAAA0JAABoSAAAQEMCAAAaEgAA0JAAAICGBAAANCQAAKAhAQAADQkAAGhIAABAQwIAABoSAADQkAAAgIYEAAA0JABgNV+qHtDYf1UPgDkTALCaT1UPaOxfqgfAnAkAWM1F1QMau7B6AMyZAIDVvDbJddUjGrouyQXVI2DOBACs5tIkr6oe0dArklxePQLmTADA6p6X5OLqEY28I8nzq0fA3AkAWN3OJMck+bW4Dlin65K8PMOf9bXFW2D2BACMY2eSZyV5SJKXZbga2FG6aBl2ZPizPC/Jg5OcEr/8YRTbqwfAwlyW5LnVIwDujBMAAGhIAABAQwIAABoSAADQkAAAgIYEAAA0JAAAoCEBAAANCQAAaEgAAEBDAgAAGhIAANCQAACAhgQAADQkAACgIQEAAA0JAABoSAAAQEMCAAAaEgAA0JAAAICGBAAANCQAAKCh7dUDoLld1QOKbaseAF05AQCAhgQAADQkAACgIQEAAA0JAABoSAAAQEMCAAAaEgAA0JAAAICGBAAANCQAAKAhAQAADQkAAGhIAABAQwIAABoSAADQkAAAgIYEAAA0JAAAoCEBAAANCQAAaEgAAEBDAgAAGhIAUOPwJG+qHjEBf5LkPtUjoCMBAJu1b5JTkvx9khOKt0zBcUkuTXJGkrvUToFeBABszvckuSTJ+Un2r50yKfslOT3JZRmCANgAAQDrd3iSNyS5KMkDi7dM2X0yXAm4FoANEACwPjc/7n9K8ZY5cS0AGyAAYD0c96/GtQCsmQCAcTnuH5drAVgTAQDjcNy/Xq4FYGQCAFbnuH8zXAvAiAQA7DnH/TVcC8AIBABsneP+aXAtACsQALA1jvunxbUA7CEBALvHcf+0uRaALRIAcMcc98+LawHYTQIAbp/j/nlyLQC7QQDArTnuXwbXAnAHBADcxHH/MrkWgNsgAGDguH/ZXAvAlxEAdOe4v5ebXwvcu3gLlBIAdHXjcf8Vcdzf0XEZTgPOiGsBmhIAdPSY3HTcf0DtFAq5FqA1AUAnNx73vyOO+7mJawFaEgB04Lif3eFagFYEAEvnuJ+tcC1AGwKApXLczypcC7B4AoClcdzPmFwLsFgCgCVx3M863HgtcGlcC7AgAoAlcNzPJtw3rgVYEAHAnDnup4JrARZBADBXjvup5FqA2RMAzI3jfqbEtQCzJQCYC8f9TJlrAWZHADAHjvuZg5tfCxxbvAXulABgyhz3M0f3TfL2uBZg4gQAU7RPHPczf64FmDQBwNQ8JsmH47ifZXAtwGQJAKbCcT9L5lqAyREAVHPcTyeuBZgMAUAlx/105FqASRAAVHDcD64FKCYA2CTH/XBrrgUoIQDYFMf9cPtcC7BxAoB1c9wPu8+1ABsjAFiXvZO8MMk/xHE/bNWN1wIvzPBYgtEJANbh0CTvTnJ2hqNNYOv2y/AY+ssk9yjewgIJAMb2gCR/neQ7qofAQnxnkr9Jcv/qISyLAGBM90hyYZIjinfA0hyR5J0ZnlMDoxAAjGWfDE9c+prqIbBQhyV5c4bHGqxMADCWn03yTdUj2JIzkpxZPYIt+dYMTwyElW2vHsAiHJ7kJdUj2JIzc8tf/qdXDWHLTk3y+iT/WryDmXMCwBhelOQrqkew287O8G//NzojTgLm5CuSPL96BPMnAFjVXZKcWD2C3XZ2khffxn9+RkTAnJwUL7FlRQKAVR2T5MDqEeyWn89t//K/0Rk3/D1M34FJHls9gnkTAKzq0dUD2C0vT3Labvx9pyX55TVvYRwee6xEALCqb6wewJ26IMmzt/D3v+iGf4Zp86obViIAWJUPLJm2tyb5qSS7tvDP7EpycpI3rWMQo/HYYyUCgFUdVD2A2/XOJE9M8n978M9el+FDnP581EWM6eDqAcybAGBVd6kewG16X5LHJ7lmha+xM8kJN3wtpserAFiJAIDluTzJsUl2jPC1dtzwtS4f4WsBEyIAYFk+n+Hf/L844tf8YoYIuHLErwkUEwCwHFcneVySf1rD1/5kkuOS/M8avjZQQADAMuxK8tQk713j9/hAkh9Ncv0avwewIQIAluHFSX53A9/nzfHBT7AIAgDm73VJztng9zs7yas2+P2ANRAAMG/vSvLTBd/3lCQXFXxfYCQCAObro0l+IMPr9Tft2gzvEfDRgu8NjEAAwDztSHJ8kqsKN1yV4SWHlRuAPSQAYH52JfnxJJdVD8lwAnBitvZZA8AECACYn5cm+cPqETfztiRnVY8AtkYAwLxcnOS06hG34dQM24CZEAAwH5/LdN+I5/okP5Lks9VDgN0jAGAers/w8byfqR5yB65M8qRMM1CALyMAYB7OTnJh9Yjd8BfZ7JsSAXtIAMD0/W2S06tHbMFpGTYDEyYAYNquyfCSv2urh2zBtRmuK66uHgLcPgEA03Zqko9Uj9gDV2RepxbQjgCA6XpvkvOqR6zg3CTvqR4B3DYBANN0bZKTklxXPWQF1yc5OfO6voA2BABM03kZjtHn7ookL6seAdyaAIDp+XSSX6geMaIzk/xz9QjglgQATM9zMnza31L8T5IXVI8AbkkAwLT8Vab1QT9j+YMMPxswEQIApuXU6gFr9LPVA4CbCACYjouSvKt6xBr9VZJ3VI8ABgIApmOKH/M7tpck2VU9AhAAMBXvSvK+6hEb8P4k764eAQgAmIpXVw/YoE4/K0yWAIB6/57krdUjNugtSa6sHgHdCQCo99oMn/rXxc4kr6seAd0JAKi3xNf935k3Vw+A7gQA1Pp8kg9VjyjwwSSfqx4BnQkAqHVhhk/N6+b6JBdXj4DOBADU6vxL0JsCQSEBALUurR5Q6LLqAdCZAIBan6geUKjzzw7lBADUuqp6QKHOPzuUEwAA0JAAgFoHVA8odGD1AOhMAECtzr8EO//sUE4AQK27VQ8o1Plnh3ICAGrdv3pAoQdUD4DOBADU6vxLsPPPDuUEANR6UPWAQkdWD4DOBADUekSSbdUjCuyV4WcHiggAqHX39Pw34YfEkwChlACAekdVDyjQ8WeGSREAUO+HqwcUeFL1AOhOAEC9b0mvJwMemeEKACgkAGAaTqwesEEnVQ8ABABMxU8mObh6xAbcNclPVI8ABABMxVcmeWb1iA14dnwGAEyCAIDpeHaW/dK4u6dH5MAsCACYjoOT/FL1iDX65SQHVY8ABgIApuWpSb6jesQaPCLJU6pHADcRADAt25L8VpKvqh4yooOSvD493/IYJksAwPTcL8lrqkeM6IIk96keAdySAIBpOiHJc6pHjOCFSX6wegRwawIAputXMu83CHpSkrOqRwC3TQDAdG1L8ptJvq96yB44NsO9v/+PgYny4IRp2zfJWzOvDwx6cpI/SrJP9RDg9gkAmL59k/xOkudWD7kT2zLc+b8hfvnD5AkAmIe9Mjwn4C2Z5mcGfGWS30tydrzcD2ZBAMC8PCHJ+5N8Z/WQm3lkkg8l+aHiHcAWCACYn/smeU+Go/a7F+44JMlvJHlXknsX7gD2gACAedqW4a11/z7JGRk+ZndTDknyc0k+luFjjB35wwwJAJi3g5OcnuSTSc5NcuQav9eDMjwP4ZNJTs2y3q4Y2tl2zht3VW9g3vwPaHr+LsnvJrkoyYez5/8d7ZXkwUmOyvAyxIeNso4xOX1hj22vHgCM7htv+CtJPp/k3UkuT3JFkn9I8sUk/5lkxw1/zwEZPrDnrkkekOSBGU4SHpHkbhvaDGyYAGBVFyQ5qXoEt+tuGd6L3/vxL89rqwcwb54DwKqekeQD1SOgmUuSPKt6BPMmAFjV1UmOz3DUDKzff2Q40fnf6iHMmwBgDP+S5KnxhEBYt10ZPiHy49VDmD8BwFj+JMkrq0fAwr0iw2MNViYAGNPzM7zsDBjf5Rk+bAlGIQAY09UZPgr26uohsDBXJ3li3PszIgHA2D6S5MzqEbAwZ2R4bMFoBADrcG6GT6wDVvfBJOdVj2B5BADr8H8Znql8TfUQmLmdGR5L11YPYXkEAOtyRZKzqkfAzP1iHP2zJgKAdXpphhAAtk5Es1YCgHW6Nskzq0fATD03jv5ZIwHAul2c5I+rR8DMvC3Jn1ePYNkEAJvwnHhCIOyunUleUD2C5RMAbMLHk5xfPQJm4rwk/1g9guUTAGzKLyb5QvUImLgvZHjyLKydAGBTvpTk5dUjYOJ+NcNjBdZOALBJv5rkquoRMFFfSvLr1SPoQwCwSVcl+Y3qETBRr0zyH9Uj6EMAsGnnxSeawZe7OsMJGWyMAGDTrkzyuuoRMDEXJPm36hH0IgCo8OrqATAxr6keQD8CgAqXJvnb6hEwER9Ickn1CPoRAFT57eoBMBG/Uz2AngQAVXw+AAzeXj2AngQAVT6R5LLqEVDs0iQfqx5BTwKASn9ZPQCKeQxQRgBQ6e+qB0AxjwHKCAAqeeYz3X24egB9CQAqfbZ6ABTz5j+UEQBU8vHAdPfF6gH0JQCotK16AEBXAoBKB1cPgGIeA5QRAFQ6pHoAFLtb9QD6EgBUun/1ACj2tdUD6EsAUOnrqwdAMY8ByggAKvk/P7o7snoAfQkAKn1b9QAo9vDqAfQlAKhyaJJ7VY+AYkckObx6BD0JAKp8V/UAmIhvrx5ATwKAKo+sHgAT8d3VA+hJAFDl6OoBMBGPrR5ATwKACkckuV/1CJiIr01yn+oR9CMAqPC91QNgYpwCsHECgAo/UD0AJubx1QPoRwCwaQcleVT1CJiYx8QHA7FhAoBNe1ySfatHwMTsk+S46hH0IgDYtOOrB8BEeWywUQKATTogyVHVI2Cijk5yYPUI+hAAbNIxSfarHgETdZd4hQwbJADYJEeccMc8RtgYAcCm7JfhBAC4fcfGKRkbIgDYlMdneA4AcPsOyPBKGVg7AcCmPKV6AMyExwobIQDYhLvHW53C7jo6yVdXj2D5BACb8OQk26tHwExsT/LD1SNYPgHAJjjShK3xmGHtBADrdmSSh1aPgJl5WJJvqB7BsgkA1u3E6gEwU0+uHsCyCQDWae8kP1I9AmbqyRkeQ7AWAoB1OibJodUjYKYOTfJ91SNYLgHAOj2tegDMnMcQayMAWJfD4q1/YVXHJrln9QiWSQCwLifF/SWsau8kP1Y9gmUSAKzDXkmeWj0CFuJpEdOsgQBgHY5Ocq/qEbAQ90xyVPUIlkcAsA6euATj8phidAKAsR2W5LjqEbAw35/hsQWjEQCM7SeT7FM9AhZmnzgFYGQCgDHtk+HZ/8D4xDWjEgCM6QfjmBLW5R5JnlA9guUQAIzpZ6oHwMJ5jDEaAcBYjkzyXdUjYOEemeTB1SNYBgHAWJ6ZZFv1CGjg6dUDWAYBwBjuGp9dDpvyo0kOqR7B/AkAxnBykv2rR0AT+8VLAhmBAGBV25P8dPUIaOYZ8ZJAViQAWNUJ8XGlsGmHJTm+egTzJgBY1SnVA6Cp51UPYN4EAKt6ePUAaOqbqwcwbwIAABoSAADQkAAAgIYEAAA0JAAAoCEBAAANCQAAaEgAAEBDAgAAGhIAANCQAACAhgQAADQkAACgIQEAAA0JAABoaHv1AGZvW/UAALbOCQAANCQAAKAhAQAADQkAAGhIAABAQwIAABoSAADQkAAAgIYEAAA0JAAAoCEBAAANCQAAaEgAAEBDAgAAGhIAANCQAACAhgQAADQkAACgIQEAAA0JAABoSAAAQEMCAAAaEgAA0ND26gHM3q7qAdDYtuoBzJcTAABoSAAAQEMCAAAaEgAA0JAAAICGBAAANCQAAKAhAQAADQkAAGhIAABAQwIAABoSAADQkAAAgIYEAAA0JAAAoCEBAAANCQAAaEgAAEBDAgAAGhIAANCQAACAhgQAADQkAACgIQEAAA0JAABoSAAAQEMCAAAaEgAA0JAAAICGBAAANCQAAKAhAQAADQkAAGhIAABAQwIAABoSAADQkAAAgIYEAAA0JAAAoKHt1QOYvW3VAwDYOicAANCQAACAhgQAADQkAACgIQEAAA0JAABoSAAAQEMCAAAaEgAA0JAAAICGBAAANCQAAKAhAQAADQkAAGhIAABAQwIAABoSAADQkAAAgIYEAAA0JAAAoCEBAAANCQAAaEgAAEBD26sHMHu7qgdAY9uqBzBfTgAAoCEBAAANCQAAaEgAAEBDAgAAGhIAANCQAACAhgQAADQkAACgIQEAAA0JAABoSAAAQEMCAAAaEgAA0JAAAICGBAAANCQAAKAhAQAADQkAAGhIAABAQwIAABoSAADQkAAAgIYEAKvaWT0AmrqmegDzJgBY1X9VD4CmrqoewLwJAFb1ieoB0NTHqwcwbwKAVX2oegA0dUn1AOZNALCqd1YPgKYurh7AvAkAVvX2JDuqR0Az/53kz6pHMG8CgFXtSPL71SOgmTdGeLMiAcAYzk5ybfUIaGJnhsccrEQAMIZ/THJ+9Qho4lfiFQCMQAAwltOSvK96BCzc3yQ5s3oEyyAAGMvVSZ6Q5FPVQ2ChPpPkhHgHQEYiABjTZ5Mcm+TT1UNgYT6V5OgMEQCjEACM7SNJHpbk3dVDYCHem+Rbk1xaPYRlEQCsw+eTPDbJz2V4vTKwdTuTnJXkURlO12BUAoB1uSbJ6Unul+RVEQKwu/47yW8meWCSl8SdP2uy7Zw37qreQA8HZHh+wKOSPDTJvZMclGTfuklQbmeS/8zwoVofTPIXSf403uSHDdhePYA2bnzHQO8aCDABrgAAoCEBAAANCQAAaEgAAEBDAgAAGhIAANCQAACAhgQAADQkAACgIQEAAA0JAABoSAAAQEMCAAAaEgAA0JAAAICGBAAANCQAAKAhAQAADQkAAGhIAABAQwIAABoSAADQkAAAgIYEAAA0JAAAoCEBAAANCQAAaEgAAEBDAgAAGhIAANCQAACAhv4fIRWbHPFTKAkAAAAASUVORK5CYII=" width="22" height="22" style="display:block">
+        </div>
+        <div class="sec-title" style="margin-bottom:10px">água protegida · óleo alimentar</div>
+        <div style="font-family:var(--mono);font-size:32px;font-weight:300;color:var(--text-primary);margin-bottom:6px">2,77 bi <span style="font-size:14px;color:var(--text-muted)">L</span></div>
+        <div style="font-size:12px;color:var(--text-secondary);line-height:1.6">110.620 L óleo × 25.000 L água/L</div>
+        <div style="margin-top:10px;font-size:10px;color:var(--text-muted);font-family:var(--mono)">ref: Preserva</div>
+      </div>
+
+      <!-- COLUNA 3: ENERGIA -->
+      <div class="chart-card" style="border-top:3px solid #FFBA86">
+        <div style="width:36px;height:36px;background:#fff4ec;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:10px">
+          <svg viewBox="0 0 512 512" width="22" height="22" xmlns="http://www.w3.org/2000/svg"><path fill="#FFBA86" d="M349.4 44.6c5.9-13.7 1.5-29.7-10.6-38.5s-28.6-8-39.9 1.8l-256 224c-10 8.8-13.6 22.9-8.9 35.3S50.7 288 64 288H175.5L98.6 467.4c-5.9 13.7-1.5 29.7 10.6 38.5s28.6 8 39.9-1.8l256-224c10-8.8 13.6-22.9 8.9-35.3s-16.6-20.8-30-20.8H272.5L349.4 44.6z"/></svg>
+        </div>
+        <div class="sec-title" style="margin-bottom:10px">energia poupada · óleo alimentar</div>
+        <div style="font-family:var(--mono);font-size:32px;font-weight:300;color:var(--text-primary);margin-bottom:6px">245,8 <span style="font-size:14px;color:var(--text-muted)">MWh</span></div>
+        <div style="font-size:12px;color:var(--text-secondary);line-height:1.6">110.620 L óleo × 8 MJ/L ÷ 3,6</div>
+        <div style="margin-top:10px;font-size:10px;color:var(--text-muted);font-family:var(--mono)">ref: Preserva</div>
+      </div>
+
+      <!-- ESCALA — COLUNA 1: CARROS (abaixo de CO2) -->
+      <div class="chart-card" style="display:flex;flex-direction:column;gap:8px;padding:28px 24px;border-top:3px solid #b35a00">
+        <div style="width:36px;height:36px;background:#fdf0e6;border-radius:8px;display:flex;align-items:center;justify-content:center">
+          <svg viewBox="0 0 512 512" width="22" height="22" xmlns="http://www.w3.org/2000/svg"><path fill="#b35a00" d="M135.2 117.4L109.1 192H402.9l-26.1-74.6C372.3 104.6 360.2 96 346.6 96H165.4c-13.6 0-25.7 8.6-30.2 21.4zM39.6 196.8L74.8 96.3C88.3 57.8 124.6 32 165.4 32H346.6c40.8 0 77.1 25.8 90.6 64.3l35.2 100.5c23.2 9.6 39.6 32.5 39.6 59.2V400v48c0 17.7-14.3 32-32 32H448c-17.7 0-32-14.3-32-32V400H96v48c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32V400 256c0-26.7 16.4-49.6 39.6-59.2zM128 288a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm288 32a32 32 0 1 0 0-64 32 32 0 1 0 0 64z"/></svg>
+        </div>
+        <div style="font-size:11px;font-family:var(--mono);color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em">escala · CO₂ evitado</div>
+        <div style="font-size:13px;color:var(--text-secondary);margin-top:4px">Equivale a tirar de circulação</div>
+        <div style="font-size:52px;font-weight:300;font-family:var(--mono);color:var(--text-primary);line-height:1">67</div>
+        <div style="font-size:14px;color:var(--text-secondary)">carros / ano</div>
+        <div style="font-size:10px;color:var(--text-muted);font-family:var(--mono);margin-top:auto;padding-top:12px">310,36 tCO₂e ÷ 4,62 t/carro/ano · ref. EPA</div>
+      </div>
+
+      <!-- ESCALA — COLUNA 2: PISCINAS (abaixo de Água) -->
+      <div class="chart-card" style="display:flex;flex-direction:column;gap:8px;padding:28px 24px;border-top:3px solid #bacaff">
+        <div style="width:36px;height:36px;background:#f0f4ff;border-radius:8px;display:flex;align-items:center;justify-content:center">
+          <svg viewBox="0 0 512 512" width="22" height="22" xmlns="http://www.w3.org/2000/svg"><path fill="#8AA5FF" d="M256 512c88.4 0 160-71.6 160-160c0-94.5-95.4-212.5-142.9-265.9c-9.2-10.3-25-10.3-34.2 0C191.4 139.5 96 257.5 96 352c0 88.4 71.6 160 160 160z"/></svg>
+        </div>
+        <div style="font-size:11px;font-family:var(--mono);color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em">escala · água protegida</div>
+        <div style="font-size:13px;color:var(--text-secondary);margin-top:4px">Equivale ao volume de</div>
+        <div style="font-size:52px;font-weight:300;font-family:var(--mono);color:var(--text-primary);line-height:1">1.106</div>
+        <div style="font-size:14px;color:var(--text-secondary)">piscinas olímpicas</div>
+        <div style="font-size:10px;color:var(--text-muted);font-family:var(--mono);margin-top:auto;padding-top:12px">2,77 bi L ÷ 2,5 mi L/piscina · medida oficial FINA</div>
+      </div>
+
+      <!-- ESCALA — COLUNA 3: RESIDÊNCIAS (abaixo de Energia) -->
+      <div class="chart-card" style="display:flex;flex-direction:column;gap:8px;padding:28px 24px;border-top:3px solid #FFBA86">
+        <div style="width:36px;height:36px;background:#fff4ec;border-radius:8px;display:flex;align-items:center;justify-content:center">
+          <svg viewBox="0 0 24 24" width="22" height="22" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="12,3.5 21,11.5 3,11.5" fill="#FFBA86"/>
+            <rect x="5.5" y="11.5" width="13" height="9" rx="1" fill="#FFBA86"/>
+          </svg>
+        </div>
+        <div style="font-size:11px;font-family:var(--mono);color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em">escala · energia poupada</div>
+        <div style="font-size:13px;color:var(--text-secondary);margin-top:4px">Equivale ao consumo de</div>
+        <div style="font-size:52px;font-weight:300;font-family:var(--mono);color:var(--text-primary);line-height:1">1.481</div>
+        <div style="font-size:14px;color:var(--text-secondary)">residências / mês</div>
+        <div style="font-size:10px;color:var(--text-muted);font-family:var(--mono);margin-top:auto;padding-top:12px">245,8 MWh ÷ 166 kWh/res./mês · ref. ANEEL 2023</div>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="sec">
+    <div style="background:var(--surface-2);border-radius:10px;padding:14px 16px;font-size:11px;color:var(--text-muted);font-family:var(--mono);line-height:1.8">
+      <strong style="color:var(--text-secondary);font-family:var(--sans);font-size:12px">Nota metodológica</strong><br>
+      CO₂ evitado: Reciclável (2,059 tCO₂e/ton) e Papelão (1,348 tCO₂e/ton) conforme metodologia Planton e Eu Reciclo. Óleo Alimentar (2,5 kg CO₂e/L) conforme dado do operador parceiro Preserva — faixa compatível com a redução de GEE prevista na RED II/UE para biodiesel de óleo residual (UCOME). Não Reciclável e Não Reciclável (Não Especificado) não contabilizados como valorização — resíduo destinado a aterro.<br>
+      Água protegida e energia poupada referem-se exclusivamente ao Óleo Alimentar: 25.000 L de água preservados por litro de óleo corretamente destinado e 8 MJ poupados por litro (Preserva). Biodiesel: rendimento de 95% do volume de óleo coletado (Preserva).<br>
+      Equivalência carro: 4,62 t CO₂/carro/ano (EPA — Greenhouse Gas Emissions from a Typical Passenger Vehicle). Equivalência piscina: 2.500.000 L, medida oficial de piscina olímpica (FINA). Equivalência residências: consumo médio de 166 kWh/residência/mês (ANEEL, 2023).
+    </div>
+  </div>
+
+</div>
+
+<script>
+const gridColor = 'rgba(0,0,0,0.05)';
+new Chart(document.getElementById('cCo2Bar'), {
+  type: 'bar',
+  data: {
+    labels: ['Óleo Alimentar', 'Reciclável', 'Papelão'],
+    datasets: [{
+      label: 'CO₂ evitado (tCO₂e)',
+      data: [276.55, 33.46, 0.35],
+      backgroundColor: ['#FFBA86', '#8AA5FF', '#bacaff'],
+      borderRadius: 6,
+      maxBarThickness: 90,
+      minBarLength: 4
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.parsed.y} tCO₂e` } } },
+    scales: {
+      x: { ticks: { font: { size: 12 } }, grid: { display: false }, border: { display: false } },
+      y: { ticks: { font: { size: 11 }, callback: v => v + 't' }, grid: { color: gridColor, drawTicks: false }, border: { display: false } }
+    }
+  }
+});
+</script>
+
+</body>
+</html>
